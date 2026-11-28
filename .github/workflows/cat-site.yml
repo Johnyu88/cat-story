@@ -1,0 +1,44 @@
+name: 小貓故事網站
+
+# 每兩小時建置並發布一次：每個奇數 UTC 小時的 :05 ＝ 台北的奇數時（時辰交界）。
+# 建置不需要任何金鑰：貓文字是預先算好的 data/cat-public.json。
+# 注意：排程可能被 GitHub 延後幾分鐘到幾十分鐘；網站的時鐘與太陽月亮高度是瀏覽器即時算的，不受影響。
+on:
+  schedule:
+    - cron: '5 1-23/2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['*.js', '*.mjs', 'data/**', '.github/workflows/cat-site.yml']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: cat-site
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 建置（太陽月亮高度、台中天氣、貓文字）
+        run: node build.mjs --out dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
