@@ -37,7 +37,7 @@ main{position:relative}#clock{cursor:pointer;-webkit-tap-highlight-color:transpa
 .strip{display:flex;gap:3px;margin-top:10px}.strip button{flex:1;border:0;background:var(--line);border-radius:10px;padding:5px 0;font-size:16px;cursor:pointer}.strip button.now{background:var(--mint);outline:2px solid var(--ink)}.strip small{display:block;font-size:9px;color:var(--sub)}
 .pets{color:var(--sub);font-size:12px;text-align:center;margin-top:4px;min-height:18px}
 body.night h1,body.night .date,body.night footer,body.night footer a{color:#f6ecdc}.scene-card{padding:12px}.room{position:relative;height:300px;border-radius:18px;border:3px solid #d9b98f;background:repeating-conic-gradient(#f3dcb8 0 25%,#f8e8cc 0 50%) 0 0/60px 60px;overflow:hidden}
-.spot{position:absolute;transform:translate(-50%,-50%);font-size:28px;opacity:.9}.spot.bed span{font-size:34px;opacity:.6}.compass{position:absolute;top:6px;left:8px;font-size:11px;color:#a88a67;background:#fff8;border-radius:8px;padding:0 6px}
+.spot{position:absolute;transform:translate(-50%,-50%);font-size:28px;opacity:.9}.spot.bed span{font-size:34px;opacity:.6}.spot.act{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.spot.act:active span{transform:scale(1.25)}.spot span{display:inline-block;transition:transform .15s}.spot .n{position:absolute;left:100%;top:-6px;font-size:11px;background:#fff9;border-radius:8px;padding:0 5px;color:#8a6d4f;white-space:nowrap}.compass{position:absolute;top:6px;left:8px;font-size:11px;color:#a88a67;background:#fff8;border-radius:8px;padding:0 6px}
 .catball{position:absolute;width:76px;height:76px;transform:translate(-50%,-50%);transition:left 2.8s ease-in-out,top 2.8s ease-in-out;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 6px 0 #0002)}
 .catball svg{display:block;animation:breathe 3.2s ease-in-out infinite}.catball.awake svg{animation:hop 1.6s ease-in-out infinite}.catball.pet svg{animation:pet .4s}
 @keyframes breathe{50%{transform:scale(1.05,.97)}}@keyframes hop{40%{transform:translateY(-6px)}}
@@ -50,8 +50,8 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:18px}
 <div class="card scene-card"><div class="room" id="room">
 <div class="spot window" style="left:50%;top:7%"><span>🪟</span></div>
 <div class="spot door" style="left:8%;top:50%"><span>🚪</span></div>
-<div class="spot bowl" style="left:88%;top:60%"><span>🍽️</span></div>
-<div class="spot toy" style="left:62%;top:42%"><span>🧶</span></div>
+<div class="spot bowl act" id="bowl" role="button" aria-label="餵牠" tabindex="0" style="left:88%;top:60%"><span>🍽️</span></div>
+<div class="spot toy act" id="toy" role="button" aria-label="陪牠玩" tabindex="0" style="left:62%;top:42%"><span>🧶</span></div>
 <div class="spot bed" id="bed"><span>🧺</span></div>
 <div id="cat" class="catball" role="button" aria-label="小黑（點一下摸摸）" tabindex="0"><div id="head" class="head">💤</div>
 <svg viewBox="-40 -40 80 80" width="76" height="76"><g id="fuzz" stroke="#2c211c" stroke-width="3" stroke-linecap="round"></g><circle r="25" fill="#3b2d27"/><polygon points="-20,-14 -22,-32 -6,-21" fill="#3b2d27"/><polygon points="20,-14 22,-32 6,-21" fill="#3b2d27"/><polygon points="-18,-18 -19,-27 -10,-21" fill="#ffb8c6"/><polygon points="18,-18 19,-27 10,-21" fill="#ffb8c6"/>
@@ -60,7 +60,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:18px}
 <path d="M-3 6 L0 9 L3 6 Z" fill="#ffb8c6"/></svg></div>
 <div class="compass">北</div></div>
 <div class="stats" id="stats">${s.pet ? `<div><span>⚡ 精力</span><span class="pip">${pips(s.pet.energy, 5)}</span></div><div><span>${MOODE[s.pet.mood] || '🐱'} 心情</span><b>${esc(s.pet.mood)}</b></div><div><span>🍽️ 食慾</span><span class="pip">${pips(s.pet.appetite + 1, 3)}</span></div><div><span>💕 黏人</span><span class="pip">${pips(s.pet.stickiness + 1, 3)}</span></div>` : ''}</div>
-<div class="sub" style="text-align:center;margin-top:6px">牠今天的狀態（點牠一下試試）</div></div>
+<div class="sub" style="text-align:center;margin-top:6px">點牠摸摸、點 🍽️ 餵食、點 🧶 陪玩</div></div>
 <div class="card"><span class="tag" id="tag">${esc(s.hour.when)}　${esc(s.hour.range)} 點${s.hour.big ? '　⭐ 今天容易有事的時段' : ''}</span><div class="bubble" id="now-text">${esc(s.hour.emoji)} ${esc(s.hour.text)}</div><div class="strip" id="strip">${s.hours.map((h, i) => `<button data-i="${i}" title="${esc(h.when)}">${esc(h.emoji)}<small>${esc(SHICHEN[i])}</small></button>`).join('')}</div><details class="why"><summary>為什麼是這樣？</summary><ul id="why">${s.hour.why.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></details></div>
 <div class="card clock">
 <svg id="clock" viewBox="0 0 200 200" width="220" height="220" role="button" aria-label="貓咪時鐘（點一下摸摸牠）" tabindex="0">
@@ -83,7 +83,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:18px}
 <div class="card"><div class="sub">📖 今天的日記</div><p>${esc(s.diary)}</p><details><summary>今天的十二段時光</summary><ul>${list}</ul></details></div>
 <footer>每兩小時更新一次 · 更新於 ${esc(s.updatedLabel)} · 這隻貓是虛構的 · <a href="state.json">state.json</a></footer>
 </main>
-<script>window.PET_CORNER=${JSON.stringify(s.pet?.corner || '南邊')};window.WX=${JSON.stringify(wx.ok?{t:wx.temp,x:wx.text,r:/雨|雷|毛毛/.test(wx.text),c:wx.cloud}:null)};</script>
+<script>window.PET=${JSON.stringify(s.pet || { corner: '南邊', mood: '', appetite: 1, stickiness: 1, energy: 3 })};window.DAYKEY=${JSON.stringify(s.taipeiDate)};window.WX=${JSON.stringify(wx.ok?{t:wx.temp,x:wx.text,r:/雨|雷|毛毛/.test(wx.text),c:wx.cloud}:null)};</script>
 <script type="module">
 import { sunAltitude, moonAltitude, moonPhase, phaseName, TAICHUNG } from './astro.js';
 const $ = (id) => document.getElementById(id);
@@ -111,7 +111,7 @@ function sky() {
 }
 let cur = { b: '', asleep: false };
 const CORNER = { 南邊: [22, 86], 北邊: [22, 18], 東邊: [86, 78], 西邊: [14, 78], 東南: [84, 88], 西南: [14, 88], 東北: [86, 16], 西北: [14, 16] };
-const CR = CORNER[window.PET_CORNER] || CORNER['南邊'];
+const CR = CORNER[(window.PET && window.PET.corner)] || CORNER['南邊'];
 const SPOT = { 吃: [88, 60], 窗邊: [50, 16], 張望: [50, 18], 找主人: [14, 50], 玩: [60, 46] };
 const place = (xy) => { const c = $('cat'); c.style.left = xy[0] + '%'; c.style.top = xy[1] + '%'; };
 $('bed').style.left = CR[0] + '%'; $('bed').style.top = (CR[1] + 2) + '%';
@@ -142,6 +142,23 @@ const petIt = (x, y) => { session++; pets++; try { localStorage.setItem('pets', 
   $('now-text').textContent = '🐾 ' + line; $('pets').textContent = '今天摸了 ' + session + ' 下（累計 ' + pets + '）'; };
 $('clock').addEventListener('click', (e) => petIt(e.clientX - 10, e.clientY - 20)); $('cat').addEventListener('click', (e) => petIt(e.clientX - 10, e.clientY - 40)); $('clock').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { const r = $('clock').getBoundingClientRect(); petIt(r.left + r.width / 2, r.top + 40); } });
 document.querySelectorAll('#strip button').forEach((b) => b.addEventListener('click', () => { const li = document.querySelector('li[data-i="' + b.dataset.i + '"]'); $('now-text').textContent = li.dataset.emoji + ' ' + li.dataset.text; $('tag').textContent = li.dataset.when + '　' + li.dataset.range + ' 點（你點的時段）'; }));
+// 餵食與陪玩：反應依引擎的心情與食慾（句子是助理暫定樣板），次數只存在這個瀏覽器、按日歸零
+const PET = window.PET || {}, CAP = [1, 2, 3][PET.appetite] ?? 2; // 食慾高一天吃得多（換算為助理暫定）
+const K = 'care:' + window.DAYKEY; let care = { fed: 0, played: 0 }; try { care = JSON.parse(localStorage.getItem(K)) || care; } catch (e) {}
+const save = () => { try { localStorage.setItem(K, JSON.stringify(care)); } catch (e) {} };
+const note = (el, t) => { let n = el.querySelector('.n'); if (!n) { n = document.createElement('i'); n.className = 'n'; el.appendChild(n); } n.textContent = t; };
+const refreshNotes = () => { note($('bowl'), care.fed + '/' + CAP); note($('toy'), '×' + care.played); }; refreshNotes();
+const say = (line, why) => { $('now-text').textContent = '🐾 ' + line; $('why').innerHTML = ''; for (const w of why) { const x = document.createElement('li'); x.textContent = w; $('why').appendChild(x); } };
+const back = () => setTimeout(scene, 6000);
+function feed() { const why = ['食慾 ' + PET.appetite + '（0–2，引擎每日欄位）→ 今天最多吃 ' + CAP + ' 次（助理暫定換算）'];
+  if (cur.asleep) { say('牠睡著了，食盆先放著，醒了再吃。', why.concat('牠現在睡著（今天這個時辰的行為）')); return; }
+  if (care.fed >= CAP) { say('牠聞了聞食盆，轉頭走開：今天吃夠了。', why); return; }
+  place(SPOT.吃); $('head').textContent = '🍽️'; care.fed++; save(); refreshNotes(); setTimeout(() => { say('牠低頭吃了一陣，滿足地舔舔嘴。', why); }, 2600); back(); }
+function play() { const m = PET.mood, why = ['心情「' + m + '」（引擎每日欄位）決定牠理不理毛線球'];
+  if (cur.asleep) { say('牠睡著了，毛線球滾到牠旁邊也沒醒。', why.concat('牠現在睡著')); return; }
+  const R = { 好動: ['牠撲上去又抓又滾，玩得很起勁。', 1], 煩躁: ['牠撥了一下毛線球，甩著尾巴走開了。', 0], 退縮: ['牠看了一眼毛線球，別過頭去。', 0], 警覺: ['牠盯著毛線球，耳朵轉來轉去，不敢靠近。', 0] }[m] || ['牠湊過去聞了聞。', 0];
+  if (R[1]) { place(SPOT.玩); $('head').textContent = '🧶'; care.played++; save(); refreshNotes(); setTimeout(() => say(R[0], why), 2600); back(); } else say(R[0], why); }
+for (const [id, fn] of [['bowl', feed], ['toy', play]]) { $(id).addEventListener('click', fn); $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') fn(); }); }
 tick(); setInterval(tick, 1000); sky(); setInterval(sky, 60000);
 </script></body></html>
 `;
