@@ -26,6 +26,7 @@ export function buildState({ data, now, weather, linesOf }) {
     hours, diary: p.today.diary, mood: p.today.mood, energy: p.today.energy,
     sun: { altitude: +sa.toFixed(2), up: sa > 0 },
     moon: { altitude: +ma.toFixed(2), up: ma > 0, phase: +mp.phase.toFixed(3), phaseName: phaseLabel, emoji, illumination: +mp.fraction.toFixed(3) },
+    pet: p.today.e && p.today.e.m ? { mood: p.today.e.m, appetite: p.today.e.a, stickiness: p.today.e.s, energy: p.today.energy, corner: p.today.e.c } : null,
     weather,
     location: TAICHUNG.name,
   };
@@ -33,4 +34,4 @@ export function buildState({ data, now, weather, linesOf }) {
 
 
 // 給 App 讀的精簡版（英文鍵、中文內容）
-export const publicState = (s) => ({ updatedAt: s.updatedAt, story: s.story, cat: s.cat, location: s.location, hour: s.hour, diary: s.diary, mood: s.mood, energy: s.energy, sun: s.sun, moon: s.moon, weather: s.weather });
+export const publicState = (s) => ({ updatedAt: s.updatedAt, story: s.story, cat: s.cat, location: s.location, hour: s.hour, diary: s.diary, mood: s.mood, energy: s.energy, sun: s.sun, moon: s.moon, weather: s.weather, pet: s.pet });
