@@ -54,9 +54,9 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:18px}
 <div class="spot toy act" id="toy" role="button" aria-label="陪牠玩" tabindex="0" style="left:62%;top:42%"><span>🧶</span></div>
 <div class="spot bed" id="bed"><span>🧺</span></div>
 <div id="cat" class="catball" role="button" aria-label="小黑（點一下摸摸）" tabindex="0"><div id="head" class="head">💤</div>
-<svg viewBox="-40 -40 80 80" width="76" height="76"><g id="fuzz" stroke="#2c211c" stroke-width="3" stroke-linecap="round"></g><circle r="25" fill="#3b2d27"/><polygon points="-20,-14 -22,-32 -6,-21" fill="#3b2d27"/><polygon points="20,-14 22,-32 6,-21" fill="#3b2d27"/><polygon points="-18,-18 -19,-27 -10,-21" fill="#ffb8c6"/><polygon points="18,-18 19,-27 10,-21" fill="#ffb8c6"/>
-<g id="ceyes"><circle cx="-9" cy="-2" r="4.5" fill="#ffd34d"/><circle cx="9" cy="-2" r="4.5" fill="#ffd34d"/><circle cx="-9" cy="-2" r="2" fill="#2c211c"/><circle cx="9" cy="-2" r="2" fill="#2c211c"/></g>
-<g id="cclosed" fill="none" stroke="#ffd34d" stroke-width="2.5" stroke-linecap="round"><path d="M-14 -2 Q-9 3 -4 -2"/><path d="M4 -2 Q9 3 14 -2"/></g>
+<svg viewBox="-40 -40 80 80" width="76" height="76"><g id="fuzz" stroke="#8a5e36" stroke-width="3" stroke-linecap="round"></g><circle r="25" fill="#b88555"/><g stroke="#5a3b22" stroke-width="3" stroke-linecap="round" fill="none"><path d="M0 -25 L0 -14"/><path d="M-7 -24 L-6 -15"/><path d="M7 -24 L6 -15"/><path d="M-25 3 L-16 4"/><path d="M-23 11 L-15 10"/><path d="M25 3 L16 4"/><path d="M23 11 L15 10"/></g><polygon points="-20,-14 -22,-32 -6,-21" fill="#b88555"/><polygon points="20,-14 22,-32 6,-21" fill="#b88555"/><polygon points="-18,-18 -19,-27 -10,-21" fill="#ffb8c6"/><polygon points="18,-18 19,-27 10,-21" fill="#ffb8c6"/>
+<g id="ceyes"><circle cx="-9" cy="-2" r="4.5" fill="#e8d36a"/><circle cx="9" cy="-2" r="4.5" fill="#e8d36a"/><circle cx="-9" cy="-2" r="2" fill="#2c211c"/><circle cx="9" cy="-2" r="2" fill="#2c211c"/></g>
+<g id="cclosed" fill="none" stroke="#5a3b22" stroke-width="2.5" stroke-linecap="round"><path d="M-14 -2 Q-9 3 -4 -2"/><path d="M4 -2 Q9 3 14 -2"/></g>
 <path d="M-3 6 L0 9 L3 6 Z" fill="#ffb8c6"/></svg></div>
 <div class="compass">北</div></div>
 <div class="stats" id="stats">${s.pet ? `<div><span>⚡ 精力</span><span class="pip">${pips(s.pet.energy, 5)}</span></div><div><span>${MOODE[s.pet.mood] || '🐱'} 心情</span><b>${esc(s.pet.mood)}</b></div><div><span>🍽️ 食慾</span><span class="pip">${pips(s.pet.appetite + 1, 3)}</span></div><div><span>💕 黏人</span><span class="pip">${pips(s.pet.stickiness + 1, 3)}</span></div>` : ''}</div>
