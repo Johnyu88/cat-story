@@ -13,7 +13,7 @@ export function renderPage(s) {
   const weather = wx.ok
     ? `<div class="big">${wx.emoji} ${wx.temp.toFixed(1)}°C</div><div>${esc(wx.text)}，體感 ${wx.feels.toFixed(1)}°C</div><div class="sub">濕度 ${wx.humidity}%　風速 ${wx.wind} km/h　雲量 ${wx.cloud}%</div>`
     : `<div class="big">🌡️ —</div><div class="sub">天氣暫時抓不到，下次更新再試</div>`;
-  const list = s.hours.map((h, i) => `<li data-i="${i}" data-when="${esc(h.when)}" data-range="${esc(RANGE[i])}" data-big="${h.big ? 1 : 0}" data-b="${esc(h.behavior)}" data-asleep="${h.asleep ? 1 : 0}" data-text="${esc(h.text)}" data-emoji="${esc(h.emoji)}" data-why="${esc(JSON.stringify(h.why))}" class="${i === s.hour.index ? 'now' : ''}"><b>${esc(SHICHEN_LABEL[i])}</b> ${esc(h.emoji)} ${esc(h.text)}${h.big ? ' ⭐' : ''}</li>`).join('');
+  const list = s.hours.map((h, i) => `<li data-i="${i}" data-when="${esc(h.when)}" data-range="${esc(RANGE[i])}" data-big="${h.big ? 1 : 0}" data-b="${esc(h.behavior)}" data-asleep="${h.asleep ? 1 : 0}" data-text="${esc(h.text)}" data-emoji="${esc(h.emoji)}"${h.dream ? ` data-dream="${esc(JSON.stringify({ scenes: h.dream.scenes, why: h.dream.why }))}"` : ''} data-why="${esc(JSON.stringify(h.why))}" class="${i === s.hour.index ? 'now' : ''}"><b>${esc(SHICHEN_LABEL[i])}</b> ${esc(h.emoji)} ${esc(h.text)}${h.big ? ' ⭐' : ''}</li>`).join('');
   return `<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(s.cat)}的一天</title>
@@ -37,7 +37,7 @@ main{position:relative}#clock{cursor:pointer;-webkit-tap-highlight-color:transpa
 .strip{display:flex;gap:3px;margin-top:10px}.strip button{flex:1;border:0;background:var(--line);border-radius:10px;padding:5px 0;font-size:16px;cursor:pointer}.strip button.now{background:var(--mint);outline:2px solid var(--ink)}.strip small{display:block;font-size:9px;color:var(--sub)}
 .pets{color:var(--sub);font-size:12px;text-align:center;margin-top:4px;min-height:18px}
 body.night h1,body.night .date,body.night footer,body.night footer a{color:#f6ecdc}.scene-card{padding:12px}.room{position:relative;height:300px;border-radius:18px;border:3px solid #d9b98f;background:repeating-conic-gradient(#f3dcb8 0 25%,#f8e8cc 0 50%) 0 0/60px 60px;overflow:hidden}
-.room canvas{position:absolute;inset:0;width:100%;height:100%;display:none}.room.r3d{background:none}.room.r3d canvas{display:block}.room.r3d .spot,.room.r3d .catball{display:none}.spot{position:absolute;transform:translate(-50%,-50%);font-size:28px;opacity:.9}.spot.bed span{font-size:34px;opacity:.6}.spot.act{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.spot.act:active span{transform:scale(1.25)}.spot span{display:inline-block;transition:transform .15s}.spot .n{position:absolute;left:100%;top:-6px;font-size:11px;background:#fff9;border-radius:8px;padding:0 5px;color:#8a6d4f;white-space:nowrap}.compass{position:absolute;top:6px;left:8px;font-size:11px;color:#a88a67;background:#fff8;border-radius:8px;padding:0 6px}
+.dreambubble{position:absolute;left:10px;top:10px;max-width:62%;z-index:3;background:#fffd;border-radius:18px;padding:8px 12px;font-size:13px;line-height:1.5;box-shadow:0 2px 8px #0002;pointer-events:none}.dreambubble[hidden]{display:none}.live{display:inline-block;color:#e23b4e;font-weight:700;font-size:12px;margin-right:4px;animation:blink 1.4s steps(2) infinite}@keyframes blink{50%{opacity:.25}}.dreamlist{list-style:none;padding:0;margin:8px 0 0}.dreamlist li{padding:4px 0;opacity:.45}.dreamlist li.cur{opacity:1;font-weight:600}.room canvas{position:absolute;inset:0;width:100%;height:100%;display:none}.room.r3d{background:none}.room.r3d canvas{display:block}.room.r3d .spot,.room.r3d .catball{display:none}.logl{list-style:none;padding:0;margin:6px 0 0}.logl>li{padding:8px 0;border-top:1px solid rgba(91,70,54,.15)}.logl small{opacity:.6}.spot{position:absolute;transform:translate(-50%,-50%);font-size:28px;opacity:.9}.spot.bed span{font-size:34px;opacity:.6}.spot.act{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.spot.act:active span{transform:scale(1.25)}.spot span{display:inline-block;transition:transform .15s}.spot .n{position:absolute;left:100%;top:-6px;font-size:11px;background:#fff9;border-radius:8px;padding:0 5px;color:#8a6d4f;white-space:nowrap}.compass{position:absolute;top:6px;left:8px;font-size:11px;color:#a88a67;background:#fff8;border-radius:8px;padding:0 6px}
 .catball{position:absolute;width:76px;height:76px;transform:translate(-50%,-50%);transition:left 2.8s ease-in-out,top 2.8s ease-in-out;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 6px 0 #0002)}
 .catball svg{display:block;animation:breathe 3.2s ease-in-out infinite}.catball.awake svg{animation:hop 1.6s ease-in-out infinite}.catball.pet svg{animation:pet .4s}
 @keyframes breathe{50%{transform:scale(1.05,.97)}}@keyframes hop{40%{transform:translateY(-6px)}}
@@ -47,7 +47,7 @@ body.night h1,body.night .date,body.night footer,body.night footer a{color:#f6ec
 footer{text-align:center;color:var(--sub);font-size:12px;margin-top:18px}
 </style></head><body><div id="stars"></div><main>
 <h1>🐾 ${esc(s.cat)}的一天</h1><div class="date" id="date">${esc(s.taipeiDate)}</div>
-<div class="card scene-card"><div class="room" id="room"><canvas id="room3d"></canvas>
+<div class="card scene-card"><div class="room" id="room"><canvas id="room3d"></canvas><div class="dreambubble" id="dreambubble" hidden></div>
 <div class="spot window" style="left:50%;top:7%"><span>🪟</span></div>
 <div class="spot door" style="left:8%;top:50%"><span>🚪</span></div>
 <div class="spot bowl act" id="bowl" role="button" aria-label="餵牠" tabindex="0" style="left:88%;top:60%"><span>🍽️</span></div>
@@ -81,12 +81,14 @@ footer{text-align:center;color:var(--sub);font-size:12px;margin-top:18px}
 <div class="card" id="window"><div class="sub">🪟 窗外</div><p id="win-text" style="margin:6px 0"></p><details class="why"><summary>為什麼是這樣？</summary><ul id="win-why"></ul></details></div>
 <div class="card"><div class="sub">📍 ${esc(TAICHUNG.name)}天氣</div>${weather}</div>
 <div class="card"><div class="sub">📖 今天的日記</div><p>${esc(s.diary)}</p><details><summary>今天的十二段時光</summary><ul>${list}</ul></details></div>
+<div class="card" id="dreamcard"><div class="sub"><span class="live">● LIVE</span> 夢境直播</div><div id="dream-body">牠醒著。</div><details class="why" id="dream-whybox" hidden><summary>為什麼是這樣的夢？</summary><ul id="dream-why"></ul></details></div>
+<div class="card"><div class="sub">📜 牠的日誌（已經發生的）</div>${(s.log || []).length ? `<ul class="logl">${s.log.map((e) => `<li>${e.t === '生' ? '🐾 <b>出生</b>　' : ''}<small>${esc(e.日)} ${esc(e.時辰)}時</small><br>${esc(e.emoji)} ${esc(e.text)}${e.big ? ' ⭐' : ''}<details class="why"><summary>為什麼？</summary><ul>${(e.why || []).map((w) => `<li>${esc(w)}</li>`).join('')}</ul></details></li>`).join('')}</ul>` : '<p class="sub">還沒有紀錄。</p>'}</div>
 <footer>每兩小時更新一次 · 更新於 ${esc(s.updatedLabel)} · 這隻貓是虛構的 · <a href="state.json">state.json</a></footer>
 </main>
 <script>window.PET=${JSON.stringify(s.pet || { corner: '南邊', mood: '', appetite: 1, stickiness: 1, energy: 3 })};window.DAYKEY=${JSON.stringify(s.taipeiDate)};window.WX=${JSON.stringify(wx.ok?{t:wx.temp,x:wx.text,r:/雨|雷|毛毛/.test(wx.text),c:wx.cloud}:null)};</script>
 <script type="module">
 import { frameAt } from './frame.js';
-import { sunAltitude, moonAltitude, moonPhase, phaseName, TAICHUNG } from './astro.js';
+import { sunAltitude, moonAltitude, sunAzimuth, moonAzimuth, moonPhase, phaseName, TAICHUNG } from './astro.js';
 const $ = (id) => document.getElementById(id);
 const ticks = $('ticks'); for (let i = 0; i < 12; i++) { const a = (i * 30 * Math.PI) / 180, r1 = i % 3 ? 74 : 70, r2 = 78; ticks.insertAdjacentHTML('beforeend', '<line x1="' + (100 + r1 * Math.sin(a)) + '" y1="' + (108 - r1 * Math.cos(a)) + '" x2="' + (100 + r2 * Math.sin(a)) + '" y2="' + (108 - r2 * Math.cos(a)) + '" stroke="#5b4636" stroke-width="' + (i % 3 ? 2 : 4) + '" stroke-linecap="round"/>'); }
 const fmt = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
@@ -95,7 +97,7 @@ function tick() {
   const parts = Object.fromEntries(fmt.formatToParts(new Date()).map((p) => [p.type, p.value]));
   const h = +parts.hour % 24, m = +parts.minute, s = +parts.second;
   $('hh').setAttribute('transform', 'rotate(' + ((h % 12) * 30 + m * 0.5) + ' 100 108)'); $('mm').setAttribute('transform', 'rotate(' + (m * 6 + s * 0.1) + ' 100 108)'); $('ss').setAttribute('transform', 'rotate(' + s * 6 + ' 100 108)');
-  cat(h); $('digital').textContent = parts.hour + ':' + parts.minute + ':' + parts.second; $('date').textContent = parts.year + '年' + parts.month + parts.day + '日 ' + parts.weekday;
+  cat(h); dreamLive(h, m, s); $('digital').textContent = parts.hour + ':' + parts.minute + ':' + parts.second; $('date').textContent = parts.year + '年' + parts.month + parts.day + '日 ' + parts.weekday;
 }
 // 貓文字跟著時辰換（兩次建置之間也會變）；23 點算子時
 const slot = (h) => (h === 23 ? 0 : Math.floor((h + 1) / 2) % 12);
@@ -105,10 +107,24 @@ function cat(h) {
   cur = { b: li.dataset.b, asleep: li.dataset.asleep === '1', emoji: li.dataset.emoji }; scene(); $('clock').classList.toggle('sleep', cur.asleep); document.querySelectorAll('#strip button').forEach((b) => b.classList.toggle('now', +b.dataset.i === +li.dataset.i)); win();
   $('now-text').textContent = li.dataset.emoji + ' ' + li.dataset.text; $('why').innerHTML = ''; for (const w of JSON.parse(li.dataset.why)) { const x = document.createElement('li'); x.textContent = w; $('why').appendChild(x); } $('tag').textContent = li.dataset.when + '　' + li.dataset.range + ' 點' + (li.dataset.big === '1' ? '　⭐ 今天容易有事的時段' : '');
 }
+// 夢境直播：時辰走到哪一幕才顯示到哪一幕（不預告後面）。沒有夢的事件就不編夢。
+let dreamKey = '';
+function dreamLive(h, m, s) {
+  const i = slot(h), li = document.querySelector('li[data-i="' + i + '"]'); if (!li) return;
+  const p = (((h * 60 + m + 60) % 1440) % 120 + s / 60) / 120, k = Math.min(2, Math.floor(p * 3)), asleep = li.dataset.asleep === '1', dd = li.dataset.dream ? JSON.parse(li.dataset.dream) : null;
+  const key = i + '|' + (asleep ? (dd ? 'd' + k : 'q') : 'w'); if (key === dreamKey) return; dreamKey = key;
+  const body = $('dream-body'), bub = $('dreambubble'), wb = $('dream-whybox'), wl = $('dream-why'); wl.innerHTML = '';
+  if (!asleep) { body.textContent = '牠醒著，等牠睡著再來看夢。'; bub.hidden = true; wb.hidden = true; return; }
+  if (!dd) { body.textContent = '😴 睡得很安穩，這一段沒有夢（這個時辰沒有心事）。'; bub.hidden = true; wb.hidden = true; return; }
+  body.innerHTML = ''; const ul = document.createElement('ul'); ul.className = 'dreamlist';
+  dd.scenes.slice(0, k + 1).forEach((sc, j) => { const x = document.createElement('li'); x.textContent = sc.emoji + ' ' + sc.text; if (j === k) x.className = 'cur'; ul.appendChild(x); }); body.appendChild(ul);
+  bub.hidden = false; bub.innerHTML = '<span class="live">●</span>' + dd.scenes[k].emoji + ' ' + dd.scenes[k].text;
+  for (const w of dd.why) { const x = document.createElement('li'); x.textContent = w; wl.appendChild(x); } wb.hidden = false;
+}
 function sky() {
   const now = new Date(), sa = sunAltitude(now, TAICHUNG.lat, TAICHUNG.lng), ma = moonAltitude(now, TAICHUNG.lat, TAICHUNG.lng), mp = moonPhase(now), [em, nm] = phaseName(mp.phase);
   $('sun-alt').textContent = sg(sa); $('sun-bar').style.left = pc(sa); $('sun-note').textContent = sa > 0 ? '在地平線上' : '在地平線下';
-  $('moon-alt').textContent = sg(ma); $('moon-bar').style.left = pc(ma); $('moon-note').textContent = (ma > 0 ? '在地平線上' : '在地平線下') + '　亮 ' + (mp.fraction * 100).toFixed(0) + '%'; $('moon-emoji').textContent = em; $('moon-name').textContent = nm; paint(sa); win();
+  $('moon-alt').textContent = sg(ma); $('moon-bar').style.left = pc(ma); $('moon-note').textContent = (ma > 0 ? '在地平線上' : '在地平線下') + '　亮 ' + (mp.fraction * 100).toFixed(0) + '%'; $('moon-emoji').textContent = em; $('moon-name').textContent = nm; paint(sa); window.SKY = { sa, ma, sA: sunAzimuth(now, TAICHUNG.lat, TAICHUNG.lng), mA: moonAzimuth(now, TAICHUNG.lat, TAICHUNG.lng), frac: mp.fraction, phase: mp.phase }; win();
 }
 let cur = { b: '', asleep: false };
 const CORNER = { 南邊: [22, 86], 北邊: [22, 18], 東邊: [86, 78], 西邊: [14, 78], 東南: [84, 88], 西南: [14, 88], 東北: [86, 16], 西北: [14, 16] };
@@ -121,13 +137,13 @@ const fz = $('fuzz'); for (let i = 0; i < 28; i++) { const a = i / 28 * 6.2832, 
 function scene() { const c = $('cat'); c.classList.toggle('asleep', cur.asleep); c.classList.toggle('awake', !cur.asleep); hold = null;
   $('head').textContent = cur.asleep ? '💤' : cur.emoji || '🐾'; }
 // 逐幀合成（24 幀）：每幀由「現在的時間」算出貓的位置與姿態（site/frame.js，純函式）；位置用指數平滑，點擊叫牠過去也不會瞬移
-const HOURS = [...document.querySelectorAll('li[data-i]')].map((li) => ({ b: li.dataset.b, asleep: li.dataset.asleep === '1' }));
+const HOURS = [...document.querySelectorAll('li[data-i]')].map((li) => ({ b: li.dataset.b, asleep: li.dataset.asleep === '1', dream: !!li.dataset.dream }));
 const catEl = $('cat'); catEl.style.transition = 'none'; let px = CR[0], py = CR[1], last = 0;
 function frame(ts) { requestAnimationFrame(frame); if (ts - last < 1000 / 24) return; last = ts;
   const f = frameAt(Date.now(), HOURS, window.PET && window.PET.corner), tx = hold ? hold[0] : f.x, ty = hold ? hold[1] : f.y, k = hold ? 0.06 : 0.12;
   px += (tx - px) * k; py += (ty - py) * k; catEl.style.left = px.toFixed(2) + '%'; catEl.style.top = py.toFixed(2) + '%';
   window.CATSTATE = { x: px, y: py, f };
-  catEl.style.transform = 'translate(-50%,-50%) scale(' + f.scale + ') rotate(' + f.tilt + 'deg)'; $('ceyes').style.opacity = f.eyesOpen ? 1 : 0.1; }
+  catEl.style.transform = 'translate(-50%,-50%) scale(' + f.scale + ') rotate(' + (f.tilt + f.twitch * 5) + 'deg)'; $('ceyes').style.opacity = f.eyesOpen ? 1 : 0.1; }
 requestAnimationFrame(frame);
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 function paint(sa) { window.SKYALT = sa; const t = Math.max(0, Math.min(1, (sa + 8) / 20)); // 日出日落前後漸變

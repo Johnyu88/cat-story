@@ -30,6 +30,10 @@ export function moonAltitude(date, lat, lng) {
   h += rad * 0.017 / Math.tan(h + rad * 10.26 / (h + rad * 5.1)); // 大氣折射修正
   return h / rad;
 }
+/** 方位角（羅盤度數：0 北、90 東、180 南、270 西）。公式同 SunCalc：從南量起、向西為正，再加 180°。 */
+const azimuthOf = (H, phi, dec) => ((Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(phi) - Math.tan(dec) * Math.cos(phi)) / rad + 180) % 360 + 360) % 360;
+export function sunAzimuth(date, lat, lng) { const d = toDays(date), c = sunCoords(d); return azimuthOf(siderealTime(d, rad * -lng) - c.ra, rad * lat, c.dec); }
+export function moonAzimuth(date, lat, lng) { const d = toDays(date), c = moonCoords(d); return azimuthOf(siderealTime(d, rad * -lng) - c.ra, rad * lat, c.dec); }
 /** 月相：fraction＝被照亮的比例 0–1；phase＝0 新月、0.25 上弦、0.5 滿月、0.75 下弦。 */
 export function moonPhase(date) {
   const d = toDays(date), s = sunCoords(d), m = moonCoords(d), sdist = 149598000;

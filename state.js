@@ -22,7 +22,7 @@ export function buildState({ data, now, weather, linesOf }) {
   return {
     story, cat, updatedAt: now.toISOString(), updatedLabel: `${tp.y}/${pad(tp.m)}/${pad(tp.d)} ${pad(tp.hour)}:${pad(tp.minute)}（台北）`,
     taipeiDate: `${tp.y}年${tp.m}月${tp.d}日 星期${wk}`, taipeiClock: `${pad(tp.hour)}:${pad(tp.minute)}:00`,
-    hour: { index: p.idx, when: WHEN[p.idx], range: RANGE[p.idx], behavior: hl.behavior, emoji: hl.emoji, text: hl.text, why: hl.why, src: hl.src, big: hl.big },
+    hour: { index: p.idx, when: WHEN[p.idx], range: RANGE[p.idx], behavior: hl.behavior, emoji: hl.emoji, text: hl.text, why: hl.why, src: hl.src, big: hl.big, dream: hl.dream },
     hours, diary: p.today.diary, mood: p.today.mood, energy: p.today.energy,
     sun: { altitude: +sa.toFixed(2), up: sa > 0 },
     moon: { altitude: +ma.toFixed(2), up: ma > 0, phase: +mp.phase.toFixed(3), phaseName: phaseLabel, emoji, illumination: +mp.fraction.toFixed(3) },
