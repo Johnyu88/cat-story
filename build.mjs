@@ -18,6 +18,8 @@ const out = path.resolve(get('out', 'dist')), now = get('now') ? new Date(get('n
 const data = JSON.parse(fs.readFileSync(path.join(here, 'data/cat-public.json'), 'utf8'));
 const weather = args.includes('--no-weather') ? { ok: false, 原因: '略過' } : await fetchWeather();
 const state = buildState({ data, now, weather, linesOf });
+const logFile = path.join(here, 'data/cat-log.json');
+state.log = (fs.existsSync(logFile) ? JSON.parse(fs.readFileSync(logFile, 'utf8')) : []).slice(-24).reverse();
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), renderPage(state));
 fs.writeFileSync(path.join(out, 'state.json'), JSON.stringify(publicState(state), null, 1));

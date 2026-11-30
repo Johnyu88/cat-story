@@ -33,8 +33,10 @@ export function frameAt(tMs, hours, corner) {
   else if (intoMs < BLEND_MS) { const k = 0.5 + ss(intoMs / BLEND_MS) * 0.5; xy = [lerp(pa[0], a[0], k), lerp(pa[1], a[1], k)]; }
   const sleeping = cur.asleep, sec = tMs / 1000, br = sleeping ? 0.22 : 0.45;
   const blinkPhase = (sec + hash(dayKey) * 3.8) % 3.8;
+  // 睡著時的抽動（耳朵、腳爪、尾巴尖）：由時間決定，不用亂數。平常約每 40 秒一次；做夢的時辰約每 9 秒一次，每次約 1.2 秒。
+  const dreaming = sleeping && !!cur.dream, period = dreaming ? 9 : 40, ph = (sec + hash(dayKey + idx) * period) % period;
   return {
-    dayKey, idx, 行為: cur.b, 下一個: next.b, asleep: sleeping, x: +xy[0].toFixed(2), y: +xy[1].toFixed(2),
+    dayKey, idx, dreaming, twitch: sleeping && ph < 1.2 ? +Math.sin((ph / 1.2) * Math.PI).toFixed(3) : 0, 行為: cur.b, 下一個: next.b, asleep: sleeping, x: +xy[0].toFixed(2), y: +xy[1].toFixed(2),
     scale: +(1 + 0.025 * Math.sin(sec * 6.2832 * br)).toFixed(4),
     tilt: sleeping ? 0 : +(3 * Math.sin(sec * 1.3)).toFixed(2), // 尾巴／身體微晃
     eyesOpen: !sleeping && blinkPhase > 0.14,
