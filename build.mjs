@@ -22,5 +22,8 @@ fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), renderPage(state));
 fs.writeFileSync(path.join(out, 'state.json'), JSON.stringify(publicState(state), null, 1));
 fs.copyFileSync(path.join(here, 'astro.js'), path.join(out, 'astro.js'));
+fs.copyFileSync(path.join(here, 'frame.js'), path.join(out, 'frame.js'));
+fs.copyFileSync(path.join(here, 'room3d.js'), path.join(out, 'room3d.js'));
+fs.copyFileSync(path.join(here, 'three.module.js'), path.join(out, 'three.module.js'));
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 console.log(`已建置 ${out}｜${state.updatedLabel}｜${state.hour.text}｜天氣 ${weather.ok ? weather.text + ' ' + weather.temp + '°C' : '抓不到（' + weather.原因 + '）'}`);
